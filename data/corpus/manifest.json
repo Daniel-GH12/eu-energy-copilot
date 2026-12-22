@@ -1,0 +1,71 @@
+{
+  "corpus_version": "es-eu-energy-reg-2026-v1",
+  "documents": [
+    {
+      "doc_id": "rd_446_2023_pvpc",
+      "filename": "rd_446_2023_pvpc_reform.md",
+      "title": "Real Decreto 446/2023 — Reforma de la metodología de cálculo del PVPC",
+      "source_org": "BOE / MITECO",
+      "source_type": "markdown",
+      "effective_date": "2024-01-01",
+      "language": "es",
+      "source_url": "https://www.boe.es/eli/es/rd/2023/06/13/446",
+      "topics": ["PVPC", "RD 446/2023", "cesta de futuros", "OMIP", "volatilidad", "2.0TD"]
+    },
+    {
+      "doc_id": "cnmc_circular_3_2020",
+      "filename": "cnmc_circular_3_2020_tolls.md",
+      "title": "Circular 3/2020 de la CNMC — Metodología de peajes de transporte y distribución (2.0TD)",
+      "source_org": "CNMC",
+      "source_type": "markdown",
+      "effective_date": "2021-06-01",
+      "language": "es",
+      "source_url": "https://www.boe.es/eli/es/cir/2020/01/15/3",
+      "topics": ["CNMC", "Circular 3/2020", "2.0TD", "peajes", "cargos", "P1", "P2", "P3"]
+    },
+    {
+      "doc_id": "ree_esios_pvpc_guide",
+      "filename": "ree_esios_pvpc_guide.md",
+      "title": "Guía REE / ESIOS — Componentes del PVPC, servicios de ajuste y publicación horaria",
+      "source_org": "Red Eléctrica (REE / ESIOS)",
+      "source_type": "markdown",
+      "effective_date": "2024-01-01",
+      "language": "es",
+      "source_url": "https://www.esios.ree.es/es/pvpc",
+      "topics": ["REE", "ESIOS", "indicador 1001", "servicios de ajuste", "pérdidas", "20:15 CET"]
+    },
+    {
+      "doc_id": "omie_mibel_sdac_rules",
+      "filename": "omie_day_ahead_market_rules.md",
+      "title": "Reglas del Mercado Diario OMIE (MIBEL) y Acoplamiento Único Europeo (SDAC)",
+      "source_org": "OMIE / MIBEL",
+      "source_type": "markdown",
+      "effective_date": "2024-05-01",
+      "language": "es",
+      "source_url": "https://www.omie.es/es/mercado-de-electricidad",
+      "topics": ["OMIE", "MIBEL", "SDAC", "EUPHEMIA", "precio marginal", "precios negativos", "renovables"]
+    },
+    {
+      "doc_id": "eu_reg_2024_1747_emd",
+      "filename": "pdfs/eu_regulation_2024_1747_emd_reform.pdf",
+      "title": "Regulation (EU) 2024/1747 — European Electricity Market Design Reform",
+      "source_org": "Official Journal of the European Union",
+      "source_type": "pdf",
+      "effective_date": "2024-07-16",
+      "language": "en",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1747/oj",
+      "topics": ["EU EMD", "Regulation 2024/1747", "CfD", "PPA", "peak shaving", "price crisis"]
+    },
+    {
+      "doc_id": "cnmc_pvpc_billing_guide",
+      "filename": "pdfs/cnmc_bono_social_and_pvpc_billing_guide.pdf",
+      "title": "Guía CNMC — Factura eléctrica PVPC, Bono Social y optimización de potencia 2.0TD",
+      "source_org": "CNMC",
+      "source_type": "pdf",
+      "effective_date": "2024-03-01",
+      "language": "es",
+      "source_url": "https://www.cnmc.es/ambitos-de-actuacion/energia/consumidores",
+      "topics": ["Bono Social", "factura eléctrica", "potencia contratada", "mercado libre", "PVPC"]
+    }
+  ]
+}

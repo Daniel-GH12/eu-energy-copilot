@@ -1,0 +1,110 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.13.4
+    container_name: eu-energy-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:6333/readyz || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: eu-energy-copilot-api
+    restart: unless-stopped
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-lexical_svd}
+      RERANKER_PROVIDER: ${RERANKER_PROVIDER:-hybrid_scorer}
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_PATH: /app/data/qdrant_local
+      DUCKDB_PATH: /app/data/warehouse/eu_energy.duckdb
+      CHECKPOINT_DB_PATH: /app/data/checkpoints/langgraph_checkpoints.sqlite
+      TRACE_JSONL_PATH: /app/logs/traces.jsonl
+      MAX_EUR_PER_REQUEST: ${MAX_EUR_PER_REQUEST:-0.05}
+      MAX_EUR_PER_SESSION: ${MAX_EUR_PER_SESSION:-0.25}
+      MONTHLY_BUDGET_EUR: ${MONTHLY_BUDGET_EUR:-2.0}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - copilot_checkpoints:/app/data/checkpoints
+      - copilot_logs:/app/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # Optional 0 EUR local containerized Ollama profile:
+  # docker compose --profile ollama up -d
+  ollama:
+    image: ollama/ollama:latest
+    container_name: eu-energy-ollama
+    profiles: ["ollama"]
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+
+  # Optional self-hosted Langfuse tracing profile:
+  # docker compose --profile langfuse up -d
+  langfuse-db:
+    image: postgres:16-alpine
+    container_name: eu-energy-langfuse-db
+    profiles: ["langfuse"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: langfuse
+      POSTGRES_PASSWORD: ${LANGFUSE_DB_PASSWORD:-langfuse_local_dev}
+      POSTGRES_DB: langfuse
+    volumes:
+      - langfuse_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U langfuse"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  langfuse:
+    image: langfuse/langfuse:2
+    container_name: eu-energy-langfuse
+    profiles: ["langfuse"]
+    restart: unless-stopped
+    depends_on:
+      langfuse-db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://langfuse:${LANGFUSE_DB_PASSWORD:-langfuse_local_dev}@langfuse-db:5432/langfuse
+      NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH_SECRET:-change-me-local-secret-32-chars-minimum}
+      SALT: ${LANGFUSE_SALT:-change-me-local-salt-value}
+      NEXTAUTH_URL: http://localhost:3000
+      TELEMETRY_ENABLED: "false"
+
+volumes:
+  qdrant_storage:
+  copilot_checkpoints:
+  copilot_logs:
+  ollama_models:
+  langfuse_pg:

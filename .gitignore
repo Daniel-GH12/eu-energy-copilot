@@ -1,0 +1,36 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Generated local runtime data (reproducible via scripts)
+data/warehouse/*.duckdb
+data/warehouse/*.duckdb.wal
+data/warehouse/*.parquet
+data/qdrant_local/
+data/checkpoints/
+logs/
+*.sqlite
+*.sqlite3
+*.db
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
