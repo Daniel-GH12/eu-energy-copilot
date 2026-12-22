@@ -1,6 +1,6 @@
 # EU Energy Copilot — Multi-Agent Regulatory RAG & Safe Text-to-SQL Platform
 
-[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+[![CI](https://github.com/Daniel-GH12/eu-energy-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/Daniel-GH12/eu-energy-copilot/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Async%20%2B%20SSE-009688?logo=fastapi&logoColor=white)](src/eu_energy_copilot/api/app.py)
 [![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-1C3C3C)](src/eu_energy_copilot/agents/graph.py)
